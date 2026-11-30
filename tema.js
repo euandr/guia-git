@@ -9,4 +9,4 @@ botaoTema.addEventListener("click", () => {
   botaoTema.setAttribute("aria-pressed", temaClaro);
 });
 
-// pagina GUIAS
+

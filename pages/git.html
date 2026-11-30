@@ -12,6 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
   <script>
     tailwind.config = {
       theme: {
@@ -445,10 +449,18 @@
 
   </main>
 
-  <footer class="w-full bg-[#060809] border-t border-line py-8">
-    <div class="w-[92%] sm:w-[90%] max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-muted text-[13px]">
+
+  <footer>
+    <div class="container !justify-end mb-6">
+      <button type="button" id="botao-tema" aria-pressed="false" class="inline-flex items-center gap-3 rounded-lg border border-gray-600 px-4 py-2 text-lg hover:bg-gray-800">
+        <i class="fa-regular fa-lightbulb text-[#e3b341]" aria-hidden="true"></i>
+        <span>Tema claro</span>
+      </button>
+    </div>
+    <div class="container !pb-6 max-md:!flex-col max-md:!gap-4 max-md:!pb-8">
       <p>© 2026 GitBase</p>
       <p>Aprenda. Versione. Colabore.</p>
+      <p>Feito para aprender Git e GitHub.</p>
     </div>
   </footer>
 </body>

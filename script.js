@@ -127,8 +127,6 @@ function darEstrela() {
 }
 
 function compartilharProjeto() {
-  console.log(navigator.share);
-
   if (navigator.share) {
     navigator.share({
       title: "GitBase",
@@ -210,7 +208,6 @@ const gitReferenceData = {
     description:
       "Cria um novo repositório Git na pasta atual, preparando-a para registrar versões do projeto.",
     usage: "git init",
-    example: "mkdir meu-projeto\ncd meu-projeto\ngit init",
     terminal:
       "$ git init\n\nInitialized empty Git repository in /projetos/meu-projeto/.git/",
   },
@@ -219,7 +216,6 @@ const gitReferenceData = {
     description:
       "Mostra o estado atual do repositório, incluindo arquivos modificados, preparados e não rastreados.",
     usage: "git status",
-    example: "git status",
     terminal:
       "$ git status\n\nOn branch main\nnothing to commit, working tree clean",
   },
@@ -228,7 +224,6 @@ const gitReferenceData = {
     description:
       "Define opções do Git, como o nome e o e-mail usados nos commits.",
     usage: 'git config --global user.name "Seu nome"',
-    example: 'git config --global user.email "voce@email.com"',
     terminal: '$ git config --global user.name "Ana Silva"\n\n',
   },
   add: {
@@ -236,7 +231,6 @@ const gitReferenceData = {
     description:
       "Adiciona arquivos à staging area, selecionando as alterações que entrarão no próximo commit.",
     usage: "git add arquivo.txt",
-    example: "git add .",
     terminal: "$ git add arquivo.txt\n\n$",
   },
   commit: {
@@ -244,7 +238,6 @@ const gitReferenceData = {
     description:
       "Registra no histórico as alterações que foram colocadas na staging area.",
     usage: 'git commit -m "mensagem"',
-    example: 'git commit -m "Adiciona página inicial"',
     terminal:
       '$ git commit -m "Adiciona página inicial"\n\n[main 4f2a91c] Adiciona página inicial\n 1 file changed, 12 insertions(+)',
   },
@@ -253,7 +246,6 @@ const gitReferenceData = {
     description:
       "Descarta alterações locais de um arquivo e recupera a versão registrada no último commit.",
     usage: "git restore arquivo.txt",
-    example: "git restore style.css",
     terminal: "$ git restore style.css\n\n$",
   },
   "restore-staged": {
@@ -261,7 +253,6 @@ const gitReferenceData = {
     description:
       "Remove um arquivo da staging area, mantendo suas alterações no diretório de trabalho.",
     usage: "git restore --staged arquivo.txt",
-    example: "git restore --staged index.html",
     terminal: "$ git restore --staged index.html\n\n$",
   },
   log: {
@@ -269,7 +260,6 @@ const gitReferenceData = {
     description:
       "Exibe os commits do histórico do repositório, do mais recente ao mais antigo.",
     usage: "git log --oneline",
-    example: "git log --oneline -3",
     terminal:
       "$ git log --oneline -3\n\n4f2a91c Adiciona página inicial\n81c0de2 Ajusta estilos\n2be7a10 Commit inicial",
   },
@@ -278,7 +268,6 @@ const gitReferenceData = {
     description:
       "Compara alterações ainda não preparadas com a versão registrada no último commit.",
     usage: "git diff",
-    example: "git diff -- README.md",
     terminal: "$ git diff\n\n- versão antiga\n+ versão atual",
   },
   revert: {
@@ -286,7 +275,6 @@ const gitReferenceData = {
     description:
       "Desfaz as alterações de um commit criando um novo commit, preservando o histórico.",
     usage: "git revert ID_DO_COMMIT",
-    example: "git revert 4f2a91c",
     terminal:
       '$ git revert 4f2a91c\n\n[main 7d1b2aa] Revert "Adiciona página inicial"\n 1 file changed, 12 deletions(-)',
   },
@@ -295,7 +283,6 @@ const gitReferenceData = {
     description:
       "Move a referência da branch para outro commit e pode remover alterações do histórico local.",
     usage: "git reset --soft ID_DO_COMMIT",
-    example: "git reset --hard HEAD~1",
     terminal:
       "$ git reset --hard HEAD~1\n\nHEAD is now at 81c0de2 Ajusta estilos",
   },
@@ -304,7 +291,6 @@ const gitReferenceData = {
     description:
       "Lista, cria ou remove branches que representam linhas de desenvolvimento.",
     usage: "git branch nome-da-branch",
-    example: "git branch feature/login",
     terminal: "$ git branch\n\n* main\n  feature/login",
   },
   switch: {
@@ -312,7 +298,6 @@ const gitReferenceData = {
     description:
       "Troca para outra branch ou cria uma nova branch para continuar o trabalho.",
     usage: "git switch -c nome-da-branch",
-    example: "git switch -c feature/login",
     terminal:
       "$ git switch -c feature/login\n\nSwitched to a new branch 'feature/login'",
   },
@@ -320,7 +305,6 @@ const gitReferenceData = {
     title: "git merge",
     description: "Integra em uma branch as alterações feitas em outra branch.",
     usage: "git merge nome-da-branch",
-    example: "git switch main\ngit merge feature/login",
     terminal:
       "$ git merge feature/login\n\nUpdating 81c0de2..4f2a91c\nFast-forward\n login.html | 12 ++++++++++++\n 1 file changed, 12 insertions(+)",
   },
@@ -329,7 +313,6 @@ const gitReferenceData = {
     description:
       "Gerencia as conexões do repositório local com repositórios remotos.",
     usage: "git remote -v",
-    example: "git remote add origin URL_DO_REPOSITORIO",
     terminal:
       "$ git remote -v\n\norigin  https://github.com/usuario/projeto.git (fetch)\norigin  https://github.com/usuario/projeto.git (push)",
   },
@@ -338,7 +321,6 @@ const gitReferenceData = {
     description:
       "Copia um repositório remoto para o computador e configura sua conexão com a origem.",
     usage: "git clone URL_DO_REPOSITORIO",
-    example: "git clone https://github.com/usuario/projeto.git",
     terminal:
       "$ git clone https://github.com/usuario/projeto.git\n\nCloning into 'projeto'...\nremote: Enumerating objects: 24, done.\nReceiving objects: 100% (24/24), done.",
   },
@@ -347,7 +329,6 @@ const gitReferenceData = {
     description:
       "Busca alterações do repositório remoto e tenta integrá-las à branch local atual.",
     usage: "git pull origin main",
-    example: "git pull",
     terminal:
       "$ git pull\n\nUpdating 81c0de2..4f2a91c\nFast-forward\n 2 files changed, 8 insertions(+)",
   },
@@ -356,7 +337,6 @@ const gitReferenceData = {
     description:
       "Envia commits da branch local para um repositório remoto, como o GitHub.",
     usage: "git push origin main",
-    example: "git push -u origin feature/login",
     terminal:
       "$ git push origin main\n\nEnumerating objects: 5, done.\nWriting objects: 100% (3/3), done.\nTo https://github.com/usuario/projeto.git\n   81c0de2..4f2a91c  main -> main",
   },
@@ -365,7 +345,6 @@ const gitReferenceData = {
     description:
       "Guarda temporariamente alterações não commitadas para deixar o diretório de trabalho limpo.",
     usage: 'git stash push -m "mensagem"',
-    example: "git stash\ngit switch main",
     terminal:
       "$ git stash\n\nSaved working directory and index state WIP on feature/login: 4f2a91c Adiciona página inicial",
   },
@@ -374,7 +353,6 @@ const gitReferenceData = {
     description:
       "Cria ou lista marcadores no histórico, geralmente usados para identificar versões.",
     usage: 'git tag -a v1.0.0 -m "Versão 1.0.0"',
-    example: "git tag v1.0.0\ngit push origin v1.0.0",
     terminal: "$ git tag v1.0.0\n\n",
   },
 };
@@ -405,3 +383,4 @@ referenceButtons.forEach((button) => {
 });
 
 showGitReference("init");
+

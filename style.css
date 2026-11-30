@@ -208,7 +208,6 @@ section::before {
 }
 .background-gray::before {
   background-color: #0d1219;
-  background-color:;
   background-size: cover;
   background-position: center;
 }
@@ -482,7 +481,8 @@ footer {
   padding: 2rem 3rem 0rem 3rem;
   margin-top: 0;
   border-top: 0.0625rem solid var(--color-border);
-  background-image: url("./assets/imagens/geral/fundo-footer.jpg");
+  background-color:black;
+  
 }
 
 footer .container {

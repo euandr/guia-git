@@ -11,6 +11,8 @@ function irParaGit() {
 function irParaGuias() {
   window.location.href = "./pages/guias.html";
 }
+
+
 // ---------------------pagina Inicial---------------------
 
 function codeHTML(lines) {
@@ -105,7 +107,7 @@ buttons.forEach((button) => {
 
     document
       .querySelector(".command-button.active")
-      ?.classList.remove("active");
+      .classList.remove("active");
     button.classList.add("active");
 
     title.textContent = data.title;
@@ -114,7 +116,9 @@ buttons.forEach((button) => {
   });
 });
 
-// ---------------------pagina sobre---------------------
+
+
+// --------------------------------pagina sobre-------------------------------
 
 function copiarPix() {
   const chave = document.getElementById("chavePix").textContent;
@@ -126,6 +130,7 @@ function darEstrela() {
   window.open("https://github.com/euandr/guia-git", "_blank");
 }
 
+// estava desenvolvendo no brave e nele nao dava para usar essa opcao
 function compartilharProjeto() {
   if (navigator.share) {
     navigator.share({
@@ -138,7 +143,7 @@ function compartilharProjeto() {
   }
 }
 
-// ---------------------pagina guias---------------------
+// ----------------------------------pagina guias-----------------------------
 
 const guideToggles = document.querySelectorAll(".botao-guia");
 

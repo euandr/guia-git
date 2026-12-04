@@ -1,0 +1,64 @@
+/* O tema.js já adiciona/remove a classe .light no body. */
+body.light {
+    --color-bg: #ffffff;
+    --color-quadro-body: #ffffff;
+    --color-surface: #ffffff;
+    --color-card-inner: #f6f8fa;
+    --color-tree: #edf1f5;
+    --color-red: #c62828;
+    --color-orange: #c2410c;
+    --color-purple: #6544cf;
+    --color-purple-soft: #7040b0;
+    --color-blue: #1d5fb0;
+    --color-blue-hero: #2467b5;
+    --color-path: #1d5fb0;
+    --color-cyan: #087c9d;
+    --color-terminal-first: #f6f8fa;
+    --color-terminal-first-dark: #f0f3f6;
+    --color-terminal-second: #eaeef2;
+    --color-terminal-info: #ffffff;
+    --color-border: #c9d1d9;
+    --color-text: #1f2937;
+    --color-text-secondary: #475569;
+    --color-text-muted: #526172;
+    --color-text-dim: #596879;
+    --color-text-gray-light: #475569;
+    --color-green: #187334;
+    --color-green-light: #187334;
+    --color-green-text: #187334;
+    --color-green-staging: #187334;
+    --color-green-staging-border: #80b995;
+    --color-green-staging-bg: #edf8f0;
+    --color-blue-glow: rgba(29, 95, 176, .10);
+    --color-green-glow: rgba(24, 115, 52, .04);
+    --header-background: #fffffff0;
+    --header-border: #d8dee4;
+    --color-yellow: #8a5a00;
+}
+body.light .secao-sincronizacao,
+body.light .secao-projetos {
+    background: #f3f6f9;
+}
+
+body.light .hero-github { border-bottom-color: var(--color-border); }
+body.light .nota-atencao strong { color: #8a5a00; }
+body.light .etapa code { color: #187334; }
+body.light .bloco-conflito { border-top-color: var(--color-border) !important; }
+body.light .fechamento { background: #eaf0f6; }
+body.light footer {
+    background-image: none;
+    background-color: #f3f6f9;
+    color: #1f2937;
+}
+body.light footer button { border-color: #c9d1d9; color: #1f2937; }
+body.light footer button:hover { background-color: #e2e8f0; }
+body.light nav button { color: #ffffff; }
+body.light nav summary { color: #1f2937; }
+body.light nav details > div {
+    background-color: #ffffff;
+    border-color: #d8dee4;
+    color: #475569;
+}
+body.light nav details > div > a { color: #475569; }
+body.light nav details > div > a:hover { color: #1f2937; }
+body.light .botao-enviar { color: #ffffff; }

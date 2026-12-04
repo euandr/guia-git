@@ -1,0 +1,634 @@
+@import url("../style.css");
+
+.pagina-github h1,
+.pagina-github h2,
+.pagina-github h3,
+.pagina-github p {
+  margin-top: 0;
+}
+.pagina-github img { /* Responsividade para imagens */
+    max-width: 100%;
+    height: auto;
+}
+
+/* Evita que o padding global de section e .container altere as seções. */
+.pagina-github .hero-github {
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+.pagina-github .secao-github {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 768px) {
+  .pagina-github .hero-github,
+  .pagina-github .secao-github {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pagina-github .hero-github {
+    padding-top: 112px;
+    padding-bottom: 120px;
+  }
+
+  .pagina-github .secao-github {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+.marcador-secao {
+  color: var(--color-cyan);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.08rem;
+  margin-bottom: 1.8rem;
+}
+.marcador-secao span {
+  color: var(--color-blue);
+}
+
+.hero-github {
+  border-bottom: 0.0625rem solid
+    color-mix(in srgb, var(--color-border) 55%, transparent);
+}
+
+.hero-github h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(4.8rem, 7vw, 8rem);
+}
+
+.hero-github h1 span {
+  color: var(--color-blue);
+}
+
+.pagina-github .texto-intro {
+  color: var(--color-text-secondary);
+  font-size: 1.8rem;
+}
+
+.hero-resumo {
+  border: 0.0625rem solid var(--color-border);
+  background: var(--color-border);
+}
+
+.hero-resumo > div {
+  min-height: 15rem;
+  background: var(--color-card-inner);
+}
+
+.hero-resumo .numero,
+.numero-card {
+  display: block;
+  margin-bottom: 2rem;
+  color: var(--color-text-dim);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+}
+
+.hero-resumo strong {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--color-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem;
+}
+
+.hero-resumo p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.secao-sincronizacao,
+.secao-projetos {
+  background: #0d1219;
+}
+
+.cabecalho-secao h2 {
+  max-width: 70rem;
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(3.4rem, 5vw, 4.2rem);
+  line-height: 0.98;
+}
+
+.cabecalho-secao > p {
+  margin: 0 0 0.4rem;
+  color: var(--color-text-muted);
+}
+
+.card-github {
+  position: relative;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-quadro-body);
+}
+
+.card-github:hover {
+  border-color: color-mix(in srgb, var(--color-blue) 45%, var(--color-border));
+  transform: translateY(-0.2rem);
+  transition: 0.2s ease;
+}
+
+.icone-card {
+  color: var(--color-blue);
+}
+
+.card-github h3 {
+  margin-bottom: 1rem;
+  color: var(--color-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem;
+}
+
+.card-github > p,
+.card-github li {
+  color: var(--color-text-secondary);
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+.card-github > p {
+  margin-bottom: 1.8rem;
+}
+
+.card-github ol,
+.card-github ul {
+  margin: 0;
+  padding-left: 2rem;
+}
+
+.card-github li + li {
+  margin-top: 0.7rem;
+}
+
+.card-github a {
+  color: var(--color-blue);
+}
+
+.card-github strong {
+  color: var(--color-text);
+}
+
+.card-github code,
+.comando code,
+.etapa code,
+.fechamento span {
+  color: var(--color-blue);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.imagem-comparacao {
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-card-inner);
+}
+
+.imagem-comparacao img {
+  display: block;
+  width: 100%;
+  max-height: 42rem;
+  object-fit: cover;
+  border-radius: 0.6rem;
+}
+
+.comando {
+  border: 0.0625rem solid var(--color-border);
+  background: var(--color-card-inner);
+}
+
+.comando > span {
+  color: var(--color-text-dim);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+}
+
+.comando h3 {
+  margin: 1.5rem 0 0.8rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.9rem;
+}
+
+.comando p {
+  color: var(--color-text-secondary);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.comando code {
+  display: block;
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  padding: 1.3rem 1.5rem;
+  border-left: 0.2rem solid var(--color-green-light);
+  background: var(--color-terminal-first-dark);
+  font-size: 1.1rem;
+  white-space: pre-wrap; /* Mudança para permitir quebra de linha */
+  overflow-wrap: anywhere; /* Permitir quebra de linha em qualquer ponto */
+  word-break: break-word; /* Permitir quebra de linha em palavras longas */
+}
+
+.nota-atencao {
+  border: 0.0625rem solid var(--color-border);
+  border-left: 0.2rem solid var(--color-yellow);
+  background: var(--color-card-inner);
+}
+
+.nota-atencao strong {
+  flex-shrink: 0;
+  color: var(--color-yellow);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.nota-atencao p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.nota-atencao code {
+  color: var(--color-text);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.etapa {
+  border: 0.0625rem solid var(--color-border);
+  background: var(--color-card-inner);
+}
+
+.etapa > span {
+  display: block;
+  margin-bottom: 2rem;
+  color: var(--color-text-dim);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+}
+
+.etapa i {
+  margin-bottom: 1.5rem;
+  color: var(--color-blue);
+  font-size: 2rem;
+}
+
+.etapa h3 {
+  margin-bottom: 0.8rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.8rem;
+}
+
+.etapa p {
+  color: var(--color-text-secondary);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.etapa code {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-green-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.seta {
+  color: var(--color-blue);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2rem;
+}
+
+.bloco-conflito {
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.bloco-conflito h3 {
+  margin: 0 0 1rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2.4rem;
+}
+
+.bloco-conflito p,
+.bloco-conflito li {
+  color: var(--color-text-secondary);
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+.bloco-conflito ol {
+  margin: 0;
+  padding-left: 2rem;
+}
+
+.bloco-conflito li + li {
+  margin-top: 1rem;
+}
+
+
+.kanban div {
+  min-height: 8rem;
+  padding: 1rem;
+  border: 0.0625rem solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.kanban b {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--color-blue);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+}
+
+.kanban span {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.fechamento {
+  border: 0.0625rem solid var(--color-border);
+  background: var(--color-terminal-first);
+  text-align: center;
+}
+
+.fechamento p {
+  max-width: 70rem;
+  margin: 0 auto;
+  color: var(--color-text-secondary);
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+footer {
+  position: relative;
+}
+
+
+/* ---------------------------------- */
+/* ---------------------------------- */
+/* ---------------------------------- */
+
+/* Responsividade */
+
+/* TELAS GRANDES: a partir de 1200px */
+@media (min-width: 1200px) {
+  .pagina-github .imagem-comparacao {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .imagem-comparacao img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 0.6rem;
+  }
+}
+
+/* TABLETS: 768px até 1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .imagem-comparacao {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 36px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .imagem-comparacao img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    border: none;
+    border-radius: 12px;
+  }
+
+  .hero-resumo,
+  .grid-cards,
+  .comandos-grid,
+  .projetos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fluxo-equipe {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .seta {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+
+  .bloco-conflito {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .cabecalho-secao {
+    gap: 2rem;
+  }
+}
+
+/* CELULARES: até 767px */
+@media (max-width: 767px) {
+
+  .hero-resumo,
+  .grid-cards,
+  .comandos-grid,
+  .projetos,
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho-secao {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .cabecalho-secao>p {
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  .bloco-conflito {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .fluxo-equipe {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .seta {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+
+  .hero-github {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .secao-github {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-github h1 {
+    font-size: clamp(2.8rem, 9vw, 4.5rem);
+  }
+
+  .pagina-github .texto-intro {
+    font-size: 1.3rem;
+  }
+
+  .comando p,
+  .etapa p {
+    min-height: 0;
+  }
+
+  .nota-atencao {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+/* CELULARES PEQUENOS: até 576px */
+@media (max-width: 576px) {
+
+    .hero-github {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    .hero-github h1 {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .marcador-secao {
+        font-size: 0.85rem;
+    }
+
+    .hero-resumo > div,
+    .card-github,
+    .comando,
+    .etapa {
+        padding: 1.5rem;
+    }
+
+    .cabecalho-secao h2 {
+        font-size: clamp(2.2rem, 8vw, 3rem);
+    }
+
+    .comando code {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        word-break: break-word;
+    }
+    
+    .imagem-comparacao {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      overflow: visible;
+    }
+    
+    .imagem-comparacao img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      max-height: none;
+      object-fit: contain;
+    }
+    
+    .kanban {
+      grid-template-columns: 1fr;
+    }
+
+    .fechamento {
+        padding: 1.5rem;
+    }
+
+    .fechamento p {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animações e Transições */
+
+/* Transição dos cards */
+.card-github {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Efeito ao passar o mouse */
+.card-github:hover {
+    border-color: var(--color-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--color-blue-glow);
+}
+
+/* Animação de entrada */
+@keyframes entrada-suave {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aplicação da animação nos resumos */
+.hero-resumo > div {
+    animation: entrada-suave 0.6s ease both;
+}
+
+.hero-resumo > div:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hero-resumo > div:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

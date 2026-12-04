@@ -1,0 +1,7 @@
+body.light {
+  --color-yellow: #8a5a00;
+}
+
+body.light .icone-reproducao {
+  color: #ffffff;
+}

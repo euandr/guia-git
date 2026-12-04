@@ -1,0 +1,23 @@
+body.light {
+  --color-blue-h1: #1d5fb0;
+  --color-text-gray: #475569;
+  --color-backgound-divs: #f6f8fa;
+}
+
+body.light .div-frase-de-efeito,
+body.light .div-social a,
+body.light .div-chave-pix {
+  background-color: #ffffff;
+}
+
+body.light .div-frase-de-efeito p,
+body.light .div-chave-pix button,
+body.light .div-btns button {
+  color: #1f2937;
+}
+
+body.light .div-social a:hover,
+body.light .div-chave-pix button:hover,
+body.light .div-btns button:hover {
+  background-color: #e2e8f0;
+}

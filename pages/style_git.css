@@ -17,6 +17,43 @@
   --border-light: #252d38;
 
   --green: #3fb950;
+
+  /* cores que antes estavam fixas no código */
+  --header-bg: #080b0f;
+  --footer-bg: #060809;
+  --terminal-bar: #161b22;
+  --code-text: #c7d0ca;
+  --label-muted: #69756e;
+  --on-green: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* =====================================================
+   MODO CLARO — só redefine as variáveis
+===================================================== */
+
+[data-theme="light"] {
+  --blue: #0969da;
+  --blue-hover: #0550ae;
+
+  --text: #000000;
+  --text-gray: #000000;
+
+  --background: #ffffff;
+  --card: #dedede;
+  --card-dark: #d5d5d5;
+
+  --border: #d0d7de;
+  --border-light: #e1e6eb;
+
+  --green: #1a7f37;
+
+  --header-bg: #ffffff;
+  --footer-bg: #eef1f4;
+  --terminal-bar: #828282;
+  --code-text: #000000;
+  --label-muted: #000000;
+  --shadow: rgba(31, 35, 40, 0.15);
 }
 
 * {
@@ -56,7 +93,7 @@ a {
 
 body > header {
   width: 100%;
-  background: #080b0f;
+  background: var(--header-bg);
   border-bottom: 1px solid var(--border-light);
   position: sticky;
   top: 0;
@@ -121,31 +158,145 @@ body > header > nav.container {
 /* BOTÃO */
 
 .header-button {
-    display: inline-block;
+  display: inline-block;
 
-    background-color: var(--green);
-    color: var(--text);
+  background-color: var(--green);
+  color: var(--on-green);
 
-    padding: 1rem 1.8rem;
-    border-radius: 0.5rem;
-    border: none;
+  padding: 1rem 1.8rem;
+  border-radius: 0.5rem;
+  border: none;
 
-    font-size: 1.4rem;
-    font-weight: bold;
-    white-space: nowrap;
-    text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: bold;
+  white-space: nowrap;
+  text-decoration: none;
 
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        filter 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
 }
 
 .header-button:hover {
-    transform: translateY(-0.3rem);
-    filter: brightness(1.15);
-    box-shadow: 0 0.5rem 1.5rem rgba(63, 185, 80, 0.35);
+  transform: translateY(-0.3rem);
+  filter: brightness(1.15);
+  box-shadow: 0 0.5rem 1.5rem rgba(63, 185, 80, 0.35);
 }
+
+
+/* =====================================================
+   BOTÃO DE TEMA
+===================================================== */
+
+.theme-toggle {
+  height: 4.4rem;
+  padding: 0 1.4rem;
+  flex-shrink: 0;
+
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   MENU HAMBURGUER (TÓPICOS DA PÁGINA)
+===================================================== */
+
+/* evita que o header fixo cubra o título ao navegar */
+.content-section,
+.summary {
+  scroll-margin-top: 9rem;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0 1rem;
+  flex-shrink: 0;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 0.2rem;
+  background: var(--text);
+  border-radius: 1rem;
+}
+
+/* PAINEL (aparece e some, sem animação) */
+
+.topics-menu {
+  display: none;
+
+  position: absolute;
+  top: 100%;
+  right: 5%;
+
+  width: 32rem;
+  max-width: 92%;
+  max-height: calc(100vh - 10rem);
+  overflow-y: auto;
+
+  padding: 2rem;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+
+.topics-menu.open {
+  display: block;
+}
+
+.topics-title {
+  color: var(--blue);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.15rem;
+
+  padding-bottom: 1.2rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.topics-menu ul {
+  list-style: none;
+}
+
+.topics-menu a {
+  display: block;
+  padding: 0.9rem 1rem;
+
+  color: var(--text-gray);
+  font-size: 1.4rem;
+  border-radius: 0.5rem;
+}
+
+.topics-menu a:hover {
+  background: var(--card-dark);
+  color: var(--blue);
+}
+
 
 /* =====================================================
    MAIN
@@ -212,233 +363,16 @@ main {
 }
 
 .hero-text > p:not(.tag) {
-    max-width: 61rem;
-    color: var(--text-gray);
-    font-size: 1.7rem;
-    line-height: 1.8;
-}
-
-/* ================= HISTÓRIA ================= */
-
-/* =====================================================
-   CONFIGURAÇÕES GERAIS
-===================================================== */
-
-:root {
-  --blue: #58a6ff;
-  --blue-hover: #79b8ff;
-
-  --text: #e9eff6;
-  --text-gray: #9da7b4;
-
-  --background: #080b0f;
-  --card: #11161d;
-  --card-dark: #0d1117;
-
-  --border: #30363d;
-  --border-light: #252d38;
-
-  --green: #3fb950;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 62.5%;
-}
-
-body {
-  min-height: 100vh;
-  background: var(--background);
-  color: var(--text);
-  font-family: "Inter", sans-serif;
-  line-height: 1.6;
-}
-
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-body > header {
-  width: 100%;
-  background: #080b0f;
-  border-bottom: 1px solid var(--border-light);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-body > header > nav.container {
-  min-height: 80px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 3rem;
-}
-
-
-/* LOGO */
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 2.1rem;
-  font-weight: 700;
-}
-
-.logo img {
-  width: 3.4rem;
-  height: 3.4rem;
-  object-fit: contain;
-}
-
-.logo span {
-  color: var(--text);
-}
-
-
-/* MENU */
-
-.menu {
-  display: flex;
-  align-items: center;
-  gap: 3rem;
-}
-
-.menu a {
+  max-width: 61rem;
   color: var(--text-gray);
-  font-size: 1.4rem;
-  font-weight: 500;
-
-  transition: 0.3s;
-}
-
-.menu a:hover {
-  color: var(--blue);
-}
-
-
-/* BOTÃO */
-
-.header-button {
-    display: inline-block;
-
-    background-color: var(--green);
-    color: var(--text);
-
-    padding: 1rem 1.8rem;
-    border-radius: 0.5rem;
-    border: none;
-
-    font-size: 1.4rem;
-    font-weight: bold;
-    white-space: nowrap;
-    text-decoration: none;
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        filter 0.25s ease;
-}
-
-.header-button:hover {
-    transform: translateY(-0.3rem);
-    filter: brightness(1.15);
-    box-shadow: 0 0.5rem 1.5rem rgba(63, 185, 80, 0.35);
-}
-
-/* =====================================================
-   MAIN
-===================================================== */
-
-main {
-  padding-bottom: 10rem;
-}
-
-.content-section,
-.hero,
-.summary {
-  padding: 10rem 0;
-  border-bottom: 1px solid var(--border-light);
+  font-size: 1.7rem;
+  line-height: 1.8;
 }
 
 
 /* =====================================================
-   HERO
+   SEÇÕES COM TEXTO + IMAGEM
 ===================================================== */
-
-.hero {
-  min-height: 65rem;
-
-  display: grid;
-  grid-template-columns: 1fr 0.9fr;
-
-  align-items: center;
-
-  gap: 7rem;
-}
-
-.hero-text .tag {
-  margin-bottom: 2rem;
-}
-
-.tag {
-  color: var(--blue);
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.2rem;
-  font-weight: 600;
-
-  letter-spacing: 0.15rem;
-
-  margin-bottom: 1.5rem;
-}
-
-.hero h1 {
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: clamp(4.5rem, 6vw, 7.6rem);
-
-  line-height: 1.05;
-
-  letter-spacing: -0.2rem;
-
-  margin-bottom: 2.5rem;
-}
-
-.hero h1 span {
-  color: var(--blue);
-}
-
-.hero-text > p:not(.tag) {
-    max-width: 61rem;
-    color: var(--text-gray);
-    font-size: 1.7rem;
-    line-height: 1.8;
-}
 
 /* ================= HISTÓRIA ================= */
 
@@ -484,7 +418,6 @@ main {
   margin-top: 35px;
 }
 
-/* Responsividade */
 @media (max-width: 768px) {
   .history-content {
     flex-direction: column;
@@ -497,118 +430,89 @@ main {
     align-self: center;
   }
 }
+
+
+/* ================= FUNCIONAMENTO ================= */
+
 .function-content {
-
   display: flex;
-
   align-items: center;
-
   gap: 35px;
-
   margin-top: 20px;
-
 }
-
-
 
 .function-content .section-intro {
-
   flex: 1;
-
   min-width: 0;
-
 }
-
-
 
 .function-image {
-
   width: 430px;
-
   height: auto;
-
   border-radius: 12px;
-
   flex-shrink: 0;
-
 }
-
-
 
 @media (max-width: 768px) {
-
   .function-content {
-
     flex-direction: column;
-
   }
-
-
 
   .function-image {
-
     width: 100%;
-
     max-width: 450px;
-
     height: auto;
-
   }
-
 }
 
-/* CONTEÚDO DO VERSIONAMENTO */
+
+/* ================= VERSIONAMENTO ================= */
 
 .version-content {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    margin: 25px 0 35px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin: 25px 0 35px;
 }
 
-/* TEXTOS */
-
 .version-text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .version-text .section-intro {
-    max-width: 70rem;
-    color: var(--text-gray);
-    font-size: 1.6rem;
-    line-height: 1.8;
-    margin: 0;
+  max-width: 70rem;
+  color: var(--text-gray);
+  font-size: 1.6rem;
+  line-height: 1.8;
+  margin: 0;
 }
-
-/* IMAGEM */
 
 .version-image {
-    width: 430px;
-    height: auto;
-    border-radius: 12px;
-    flex-shrink: 0;
+  width: 430px;
+  height: auto;
+  border-radius: 12px;
+  flex-shrink: 0;
 }
-
-/* RESPONSIVIDADE */
 
 @media (max-width: 768px) {
+  .version-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    .version-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .version-image {
-        width: 100%;
-        max-width: 430px;
-        height: auto;
-    }
-
+  .version-image {
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+  }
 }
+
+
+/* ================= REPOSITÓRIO LOCAL ================= */
 
 .repository-content {
   display: flex;
@@ -647,6 +551,9 @@ main {
   }
 }
 
+
+/* ================= WORKING DIRECTORY ================= */
+
 .working-content {
   display: flex;
   align-items: center;
@@ -677,6 +584,9 @@ main {
   }
 }
 
+
+/* ================= STAGING ================= */
+
 .staging-content {
   display: flex;
   align-items: center;
@@ -706,6 +616,7 @@ main {
     max-width: 430px;
   }
 }
+
 
 /* ================= COMMITS ================= */
 
@@ -758,6 +669,7 @@ main {
 }
 
 
+/* ================= HISTÓRICO DE ALTERAÇÕES ================= */
 
 .history-changes-content {
   display: flex;
@@ -789,6 +701,9 @@ main {
   }
 }
 
+
+/* ================= BRANCHES ================= */
+
 .branches-content {
   display: flex;
   align-items: center;
@@ -818,6 +733,9 @@ main {
     max-width: 430px;
   }
 }
+
+
+/* ================= CONFLITOS ================= */
 
 .conflicts-content {
   display: flex;
@@ -849,6 +767,9 @@ main {
   }
 }
 
+
+/* ================= REPOSITÓRIO REMOTO ================= */
+
 .remote-content {
   display: flex;
   align-items: center;
@@ -878,6 +799,9 @@ main {
     max-width: 430px;
   }
 }
+
+
+/* ================= GITIGNORE ================= */
 
 .gitignore-content {
   display: flex;
@@ -909,6 +833,7 @@ main {
   }
 }
 
+
 /* =====================================================
    TERMINAL
 ===================================================== */
@@ -919,8 +844,8 @@ main {
   width: 100%;
   max-width: 650px;
   margin: 25px 0 35px;
-  background-color: #0d1117;
-  border: 1px solid #30363d;
+  background-color: var(--card-dark);
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -931,8 +856,8 @@ main {
   align-items: center;
   gap: 8px;
   padding: 12px 15px;
-  background-color: #161b22;
-  border-bottom: 1px solid #30363d;
+  background-color: var(--terminal-bar);
+  border-bottom: 1px solid var(--border);
 }
 
 .terminal-dot {
@@ -944,7 +869,7 @@ main {
 
 .terminal-header p {
   margin: 0 0 0 10px;
-  color: #9da7b4;
+  color: var(--text-gray);
   font-size: 1.3rem;
 }
 
@@ -956,18 +881,17 @@ main {
 }
 
 .commit-terminal code {
-  color: #e6edf3;
+  color: var(--code-text);
   font-family: "JetBrains Mono", monospace;
   font-size: 1.4rem;
   white-space: pre;
 }
 
 .terminal-symbol {
-  color: #3fb950;
+  color: var(--green);
   font-weight: bold;
 }
 
-/* RESPONSIVIDADE */
 @media (max-width: 768px) {
   .commit-terminal {
     max-width: 100%;
@@ -982,6 +906,8 @@ main {
   }
 }
 
+/* ================= TERMINAL DO HERO ================= */
+
 .terminal {
   background: var(--card);
 
@@ -991,8 +917,7 @@ main {
 
   overflow: hidden;
 
-  box-shadow:
-    0 2.5rem 7rem rgba(0, 0, 0, 0.4);
+  box-shadow: 0 2.5rem 7rem var(--shadow);
 }
 
 .terminal-top {
@@ -1007,7 +932,7 @@ main {
 
   border-bottom: 1px solid var(--border-light);
 
-  background: #161b22;
+  background: var(--terminal-bar);
 }
 
 .terminal-dots {
@@ -1035,7 +960,7 @@ main {
 }
 
 .terminal-top p {
-  color: #6e7972;
+  color: var(--label-muted);
 
   font-family: "JetBrains Mono", monospace;
 
@@ -1070,6 +995,7 @@ main {
 .content-section:has(> .commits-content) > h2 {
   margin-bottom: 0.8rem;
 }
+
 
 /* =====================================================
    TÍTULOS DAS SEÇÕES
@@ -1236,7 +1162,7 @@ main {
 .card-header p {
   margin: 0;
 
-  color: #69756e;
+  color: var(--label-muted);
 
   font-family: "JetBrains Mono", monospace;
 
@@ -1260,7 +1186,7 @@ pre {
 }
 
 code {
-  color: #c7d0ca;
+  color: var(--code-text);
 
   font-family: "JetBrains Mono", monospace;
 
@@ -1278,7 +1204,7 @@ code span {
 
   border-left: 2px solid var(--green);
 
-  background: #0d1117;
+  background: var(--card-dark);
 
   color: var(--green) !important;
 
@@ -1336,7 +1262,7 @@ code span {
 
   border-left: 0.4rem solid var(--green);
 
-  background: #0d1117;
+  background: var(--card-dark);
 }
 
 .summary-card p {
@@ -1353,614 +1279,33 @@ code span {
 ===================================================== */
 
 footer {
-    width: 100%;
-    background: #060809;
-    border-top: 1px solid var(--border);
+  width: 100%;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
 
-    padding: 2rem 0;
+  padding: 2rem 0;
 }
 
 footer .container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    gap: 2rem;
+  gap: 2rem;
 }
 
 footer p {
-    color: var(--text-gray);
-    font-size: 1.3rem;
-    margin: 0;
+  color: var(--text-gray);
+  font-size: 1.3rem;
+  margin: 0;
 }
-
-/* RESPONSIVIDADE DO FOOTER */
 
 @media (max-width: 650px) {
-    footer .container {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-    }
-}
-
-
-/* =====================================================
-   RESPONSIVIDADE
-===================================================== */
-
-@media (max-width: 1000px) {
-
-  body > header > nav.container {
-    flex-wrap: wrap;
-
-    padding: 1.8rem 0;
-  }
-
-  body > header .menu {
-    order: 3;
-
-    width: 100%;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-
-    gap: 5rem;
-
-    padding: 7rem 0;
-  }
-
-  .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-}
-
-
-@media (max-width: 650px) {
-
-  html {
-    font-size: 58%;
-  }
-
-  .container {
-    width: 92%;
-  }
-
-  .header-button {
-    display: none;
-  }
-
-  body > header .menu {
-    gap: 1.5rem;
-  }
-
-  body > header .menu a {
-    font-size: 1.2rem;
-  }
-
-  .content-section,
-  .hero,
-  .summary {
-    padding: 7rem 0;
-  }
-
-  .hero h1 {
-    font-size: 4.8rem;
-  }
-
-  .cards-grid,
-  .cards-grid.two-columns {
-    grid-template-columns: 1fr;
-  }
-
-  .flow {
+  footer .container {
     flex-direction: column;
-
+    text-align: center;
     gap: 1rem;
   }
-
-  footer {
-    flex-direction: column;
-
-    text-align: center;
-
-    padding: 4rem 5%;
-  }
-
-  footer .menu {
-    flex-wrap: wrap;
-
-    justify-content: center;
-  }
-
-  pre {
-    padding: 1.5rem;
-  }
-
-  code {
-    font-size: 1.1rem;
-  }
-
-}
-/* =====================================================
-   TERMINAL
-===================================================== */
-
-/* ================= TERMINAL DE COMMIT ================= */
-
-.commit-terminal {
-  width: 100%;
-  max-width: 650px;
-  margin: 25px 0 35px;
-  background-color: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-/* CABEÇALHO DO TERMINAL */
-.terminal-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 15px;
-  background-color: #161b22;
-  border-bottom: 1px solid #30363d;
-}
-
-.terminal-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: #484f58;
-}
-
-.terminal-header p {
-  margin: 0 0 0 10px;
-  color: #9da7b4;
-  font-size: 1.3rem;
-}
-
-/* COMANDO */
-.commit-terminal pre {
-  margin: 0;
-  padding: 20px;
-  overflow-x: auto;
-}
-
-.commit-terminal code {
-  color: #e6edf3;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 1.4rem;
-  white-space: pre;
-}
-
-.terminal-symbol {
-  color: #3fb950;
-  font-weight: bold;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 768px) {
-  .commit-terminal {
-    max-width: 100%;
-  }
-
-  .commit-terminal pre {
-    padding: 15px;
-  }
-
-  .commit-terminal code {
-    font-size: 1.2rem;
-  }
-}
-
-.terminal {
-  background: var(--card);
-
-  border: 1px solid var(--border);
-
-  border-radius: 1rem;
-
-  overflow: hidden;
-
-  box-shadow:
-    0 2.5rem 7rem rgba(0, 0, 0, 0.4);
-}
-
-.terminal-top {
-  height: 4.8rem;
-
-  padding: 0 1.8rem;
-
-  display: flex;
-  align-items: center;
-
-  gap: 2rem;
-
-  border-bottom: 1px solid var(--border-light);
-
-  background: #161b22;
-}
-
-.terminal-dots {
-  display: flex;
-  gap: 0.7rem;
-}
-
-.circle {
-  width: 1.1rem;
-  height: 1.1rem;
-
-  border-radius: 50%;
-}
-
-.red {
-  background: #ff5f57;
-}
-
-.yellow {
-  background: #ffbd2e;
-}
-
-.green {
-  background: var(--green);
-}
-
-.terminal-top p {
-  color: #6e7972;
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.1rem;
-}
-
-.terminal-content {
-  min-height: 28rem;
-
-  padding: 3rem;
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.3rem;
-
-  line-height: 2;
-}
-
-.terminal-content span {
-  color: var(--blue);
-}
-
-.success {
-  color: var(--green);
-}
-
-
-/* Ajuste do espaço entre título e conteúdo nas seções solicitadas */
-.content-section:has(> .repository-content) > h2,
-.content-section:has(> .working-content) > h2,
-.content-section:has(> .staging-content) > h2,
-.content-section:has(> .commits-content) > h2 {
-  margin-bottom: 0.8rem;
-}
-
-/* =====================================================
-   TÍTULOS DAS SEÇÕES
-===================================================== */
-
-.content-section h2,
-.summary h2 {
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: clamp(3.5rem, 5vw, 5.5rem);
-
-  line-height: 1.1;
-
-  letter-spacing: -0.15rem;
-
-  margin-bottom: 2rem;
-}
-
-.section-intro {
-  max-width: 70rem;
-
-  color: var(--text-gray);
-
-  font-size: 1.6rem;
-
-  line-height: 1.8;
-
-  margin-bottom: 4rem;
-}
-
-
-/* =====================================================
-   CARDS
-===================================================== */
-
-.cards-grid {
-  display: grid;
-
-  grid-template-columns: repeat(2, 1fr);
-
-  gap: 1.8rem;
-
-  margin-top: 4rem;
-}
-
-.cards-grid.two-columns {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.card,
-.info-card,
-.highlight-card,
-.flow-card,
-.code-card,
-.summary-card {
-  background: var(--card);
-
-  border: 1px solid var(--border);
-
-  border-radius: 0.8rem;
-
-  padding: 2.8rem;
-
-  transition: 0.3s;
-}
-
-.card:hover,
-.info-card:hover,
-.highlight-card:hover,
-.code-card:hover {
-  border-color: var(--blue);
-
-  transform: translateY(-4px);
-}
-
-
-/* =====================================================
-   CARD
-===================================================== */
-
-.card .number {
-  color: var(--blue);
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.1rem;
-  font-weight: 600;
-
-  letter-spacing: 0.1rem;
-}
-
-.card h3,
-.info-card h3,
-.highlight-card h3,
-.flow-card h3 {
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: 2.1rem;
-
-  margin: 1.2rem 0;
-}
-
-.card p,
-.info-card p,
-.highlight-card p,
-.flow-card p,
-.code-card > p {
-  color: var(--text-gray);
-
-  font-size: 1.4rem;
-
-  line-height: 1.8;
-}
-
-
-/* =====================================================
-   DESTAQUE
-===================================================== */
-
-.highlight-card {
-  border-left: 0.4rem solid var(--blue);
-
-  margin-top: 4rem;
-}
-
-.highlight-card h3 {
-  margin-top: 0;
-}
-
-
-/* =====================================================
-   INFO CARD
-===================================================== */
-
-.info-card {
-  margin-top: 4rem;
-}
-
-
-/* =====================================================
-   CÓDIGO
-===================================================== */
-
-.code-card {
-  margin-top: 4rem;
-
-  background: var(--card);
-}
-
-.card-header {
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  padding-bottom: 1.8rem;
-
-  margin-bottom: 2rem;
-
-  border-bottom: 1px solid var(--border);
-}
-
-.card-header p {
-  margin: 0;
-
-  color: #69756e;
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1rem;
-
-  letter-spacing: 0.1rem;
-}
-
-pre {
-  background: var(--card-dark);
-
-  border: 1px solid var(--border);
-
-  border-radius: 0.6rem;
-
-  padding: 2rem;
-
-  overflow-x: auto;
-
-  margin-bottom: 2rem;
-}
-
-code {
-  color: #c7d0ca;
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.3rem;
-
-  line-height: 2;
-}
-
-code span {
-  color: var(--blue);
-}
-
-.success-box {
-  padding: 1.5rem;
-
-  border-left: 2px solid var(--green);
-
-  background: #0d1117;
-
-  color: var(--green) !important;
-
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.2rem !important;
-
-  margin-bottom: 2rem;
-}
-
-
-/* =====================================================
-   FLUXO
-===================================================== */
-
-.flow-card {
-  margin-top: 4rem;
-
-  text-align: center;
-
-  border-left: 0.4rem solid var(--blue);
-}
-
-.flow {
-  font-family: "JetBrains Mono", monospace;
-
-  font-size: 1.5rem !important;
-
-  color: var(--text) !important;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 1.5rem;
-}
-
-.flow span {
-  color: var(--blue);
-
-  font-size: 2rem;
-}
-
-
-/* =====================================================
-   SUMMARY
-===================================================== */
-
-.summary-card {
-  margin-top: 4rem;
-
-  border-left: 0.4rem solid var(--green);
-
-  background: #0d1117;
-}
-
-.summary-card p {
-  color: var(--text);
-
-  font-size: 1.8rem;
-
-  font-weight: 600;
-}
-
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer {
-    width: 100%;
-    background: #060809;
-    border-top: 1px solid var(--border);
-
-    padding: 2rem 0;
-}
-
-footer .container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 2rem;
-}
-
-footer p {
-    color: var(--text-gray);
-    font-size: 1.3rem;
-    margin: 0;
-}
-
-/* RESPONSIVIDADE DO FOOTER */
-
-@media (max-width: 650px) {
-    footer .container {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-    }
 }
 
 
@@ -2021,6 +1366,10 @@ footer p {
 
   body > header .menu a {
     font-size: 1.2rem;
+  }
+
+  .topics-menu {
+    right: 4%;
   }
 
   .content-section,

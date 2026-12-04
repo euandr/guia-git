@@ -202,7 +202,6 @@
                 class="fluxo-equipe flex flex-col gap-[12px] md:grid md:grid-cols-2 xl:flex xl:flex-row xl:items-stretch">
             </div>
             
-
             <!-- Resolução de conflitos -->
             <div
                 class="bloco-conflito mt-[48px] grid grid-cols-1 gap-[28px] border-t border-[#30363d] pt-[36px] md:grid-cols-2 md:gap-[40px]">
@@ -253,55 +252,8 @@
 
                 </div>
 
-                <!-- Cards de projetos -->
-                <div class="grid grid-cols-1 gap-[20px] md:grid-cols-2">
-
-                    <article class="card-github min-w-0 p-[24px] md:p-[28px]">
-
-                        <span class="numero-card">01</span>
-                        <i class="fa-regular fa-circle-check icone-card"></i>
-                        <h3>GitHub Issues</h3>
-                        <p>
-                            Transforme tarefas e problemas em itens acompanháveis dentro do repositório.
-                        </p>
-
-                        <ul>
-                            <li>Crie uma Issue para cada tarefa.</li>
-                            <li>Atribua responsáveis.</li>
-                            <li>Use labels como <code>bug</code>, <code>documentation</code> e <code>enhancement</code>.
-                            </li>
-                        </ul>
-
-                    </article>
-
-                    <article class="card-github min-w-0 p-[24px] md:p-[28px]">
-
-                        <span class="numero-card">02</span>
-                        <i class="fa-solid fa-table-columns icone-card"></i>
-                        <h3>GitHub Projects</h3>
-                        <p>
-                            Visualize o andamento do projeto usando um quadro no estilo Kanban.
-                        </p>
-
-                        <!-- Quadro Kanban -->
-                        <div class="kanban mt-[24px] grid grid-cols-1 gap-[10px] md:grid-cols-3">
-
-                            <div class="min-w-0 min-h-[90px] p-[12px]">
-                                <b>To Do</b>
-                                <span>Tarefas pendentes</span>
-                            </div>
-                            <div class="min-w-0 min-h-[90px] p-[12px]">
-                                <b>In Progress</b>
-                                <span>Em andamento</span>
-                            </div>
-                            <div class="min-w-0 min-h-[90px] p-[12px]">
-                                <b>Done</b>
-                                <span>Concluído</span>
-                            </div>
-                        </div>
-
-                    </article>
-
+                <!-- Cards de projetos -- JS -->
+                <div id="cards-projetos" class="grid grid-cols-1 gap-[20px] md:grid-cols-2">
                 </div>
 
                 <!-- Mensagem de encerramento -->

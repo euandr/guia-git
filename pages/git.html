@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Mantido apenas para o header (logo, menu, botão) -->
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../formulario-duvidas.css">
   <!-- CSS próprio (cores e detalhes), carregado depois do framework -->
   <link rel="stylesheet" href="./git.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -381,32 +382,48 @@
     <section class="sec">
       <p class="tag">17 / FLUXO</p>
       <h2 class="h2">Fluxo básico de trabalho com Git</h2>
-      <p class="intro">Um fluxo básico consiste em modificar os arquivos, selecionar as alterações, criar um commit e, quando necessário, enviar as alterações para um repositório remoto.</p>
+      <p class="intro">Um fluxo básico consiste em modificar os arquivos, selecionar as alterações, criar um commit e,
+        quando necessário, enviar as alterações para um repositório remoto.</p>
       <article class="box mt-10 text-center border-l-4 border-l-brand">
         <p class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 font-mono !text-[15px] !text-txt">
-          Editar <span class="text-brand text-[20px] rotate-90 sm:rotate-0">→</span> git add <span class="text-brand text-[20px] rotate-90 sm:rotate-0">→</span> git commit <span class="text-brand text-[20px] rotate-90 sm:rotate-0">→</span> git push
+          Editar <span class="text-brand text-[20px] rotate-90 sm:rotate-0">→</span> git add <span
+            class="text-brand text-[20px] rotate-90 sm:rotate-0">→</span> git commit <span
+            class="text-brand text-[20px] rotate-90 sm:rotate-0">→</span> git push
         </p>
       </article>
       <article class="box mt-10">
         <pre class="!mb-0"><code><span>$</span> git status
-<span>$</span> git add .
-<span>$</span> git commit -m "Atualiza projeto"
-<span>$</span> git push</code></pre>
+    <span>$</span> git add .
+    <span>$</span> git commit -m "Atualiza projeto"
+    <span>$</span> git push</code></pre>
       </article>
     </section>
-
-
+    
+    
     
     <!-- ================= BOAS PRÁTICAS ================= -->
     <section class="sec">
       <p class="tag">18 / BOAS PRÁTICAS</p>
       <h2 class="h2">Boas práticas de commits</h2>
-      <p class="intro">Bons commits tornam o histórico mais organizado e facilitam a compreensão das alterações realizadas no projeto.</p>
+      <p class="intro">Bons commits tornam o histórico mais organizado e facilitam a compreensão das alterações realizadas
+        no projeto.</p>
       <section class="grid2 !mt-6">
-        <article class="box"><span class="num">01</span><h3>Seja claro</h3><p>Escreva mensagens que expliquem objetivamente a alteração.</p></article>
-        <article class="box"><span class="num">02</span><h3>Commits pequenos</h3><p>Evite colocar muitas alterações diferentes em um único commit.</p></article>
-        <article class="box"><span class="num">03</span><h3>Use verbos</h3><p>Prefira mensagens como "Adiciona", "Corrige" e "Atualiza".</p></article>
-        <article class="box"><span class="num">04</span><h3>Organize o histórico</h3><p>Faça commits relacionados a uma tarefa ou mudança específica.</p></article>
+        <article class="box"><span class="num">01</span>
+          <h3>Seja claro</h3>
+          <p>Escreva mensagens que expliquem objetivamente a alteração.</p>
+        </article>
+        <article class="box"><span class="num">02</span>
+          <h3>Commits pequenos</h3>
+          <p>Evite colocar muitas alterações diferentes em um único commit.</p>
+        </article>
+        <article class="box"><span class="num">03</span>
+          <h3>Use verbos</h3>
+          <p>Prefira mensagens como "Adiciona", "Corrige" e "Atualiza".</p>
+        </article>
+        <article class="box"><span class="num">04</span>
+          <h3>Organize o histórico</h3>
+          <p>Faça commits relacionados a uma tarefa ou mudança específica.</p>
+        </article>
       </section>
       <div class="w-full max-w-[650px] mx-auto mt-6 mb-10 bg-dark border border-line rounded-[10px] overflow-hidden">
         <div class="flex items-center gap-2 px-[15px] py-3 bg-[#161b22] border-b border-line">
@@ -415,39 +432,102 @@
           <span class="w-3 h-3 rounded-full bg-[#484f58]"></span>
           <p class="ml-[10px] text-muted text-[13px]">Terminal</p>
         </div>
-        <pre class="!m-0 !border-0 !rounded-none !p-[15px] md:!p-5"><code class="!text-[12px] md:!text-[14px] !text-[#e6edf3] whitespace-pre"><span class="!text-ok font-bold">$</span> git commit -m "correção na main"</code></pre>
+        <pre
+          class="!m-0 !border-0 !rounded-none !p-[15px] md:!p-5"><code class="!text-[12px] md:!text-[14px] !text-[#e6edf3] whitespace-pre"><span class="!text-ok font-bold">$</span> git commit -m "correção na main"</code></pre>
       </div>
     </section>
-
+    
     <!-- ================= CONFIGURAÇÃO ================= -->
     <section class="sec">
       <p class="tag">19 / CONFIGURAÇÃO</p>
       <h2 class="h2">Configuração inicial do Git</h2>
-      <p class="intro">Antes de começar a criar commits, é recomendado configurar o nome e o e-mail que serão associados às suas alterações.</p>
+      <p class="intro">Antes de começar a criar commits, é recomendado configurar o nome e o e-mail que serão associados às
+        suas alterações.</p>
       <article class="box mt-10">
-        <header class="hd"><p>GIT CONFIG</p><p>USER INFORMATION</p></header>
+        <header class="hd">
+          <p>GIT CONFIG</p>
+          <p>USER INFORMATION</p>
+        </header>
         <pre><code><span>$</span> git config --global user.name "Seu Nome"
-
-<span>$</span> git config --global user.email "seu@email.com"</code></pre>
+    
+    <span>$</span> git config --global user.email "seu@email.com"</code></pre>
       </article>
       <article class="box mt-10">
-        <header class="hd"><p>VERIFICAR CONFIGURAÇÕES</p></header>
+        <header class="hd">
+          <p>VERIFICAR CONFIGURAÇÕES</p>
+        </header>
         <pre><code><span>$</span> git config --list</code></pre>
         <p>Esse comando permite visualizar as configurações atualmente definidas no Git.</p>
       </article>
     </section>
-
     <!-- ================= RESUMO ================= -->
     <section class="sec">
       <p class="tag">20 / RESUMO</p>
       <h2 class="h2">Agora você já sabe o básico sobre Git.</h2>
-      <p class="intro">Você aprendeu desde a origem do Git até seu fluxo básico de trabalho, incluindo commits, branches, merge, repositórios e boas práticas.</p>
+      <p class="intro">Você aprendeu desde a origem do Git até seu fluxo básico de trabalho, incluindo commits, branches,
+        merge, repositórios e boas práticas.</p>
       <article class="mt-10 bg-dark border border-line border-l-4 border-l-ok rounded-lg p-6 md:p-7">
-        <p class="text-txt text-[18px] font-semibold">Entender Git é entender como controlar, organizar e acompanhar a evolução de um projeto.</p>
+        <p class="text-txt text-[18px] font-semibold">Entender Git é entender como controlar, organizar e acompanhar a
+          evolução de um projeto.</p>
       </article>
     </section>
-
-  </main>
+    
+    
+    
+    <!-- FORMULÁRIO DE DÚVIDAS -->
+    <section class="secao-formulario-duvidas" aria-labelledby="titulo-formulario-duvidas">
+      <div class="container">
+    
+        <div class="cabecalho-formulario-duvidas">
+          <p class="marcador-formulario-duvidas">―― CONTATO</p>
+          <h2 id="titulo-formulario-duvidas">Ficou com alguma dúvida?</h2>
+          <p>Envie sua dúvida ou comentário. O formulário verifica os campos antes de apresentar a confirmação.</p>
+        </div>
+    
+        <button type="button" class="botao-abrir-formulario" data-formulario-toggle aria-expanded="false"
+          aria-controls="painel-formulario-duvidas">
+          <span>Enviar uma dúvida</span>
+          <span class="seta-formulario" aria-hidden="true">⌄</span>
+        </button>
+    
+        <div id="painel-formulario-duvidas" class="painel-formulario-duvidas" hidden>
+          <form class="formulario-duvidas" data-formulario-duvidas novalidate>
+    
+            <div class="campo-formulario-duvidas">
+              <label for="nome-contato">Nome</label>
+              <input type="text" id="nome-contato" name="nome" autocomplete="name" aria-describedby="erro-nome">
+              <small class="erro-formulario-duvidas" id="erro-nome"></small>
+            </div>
+    
+            <div class="campo-formulario-duvidas">
+              <label for="email-contato">E-mail</label>
+              <input type="email" id="email-contato" name="email" autocomplete="email" aria-describedby="erro-email">
+              <small class="erro-formulario-duvidas" id="erro-email"></small>
+            </div>
+    
+            <div class="campo-formulario-duvidas">
+              <label for="mensagem-contato">Sua dúvida</label>
+              <textarea id="mensagem-contato" name="mensagem" rows="5" maxlength="500"
+                aria-describedby="contador-mensagem erro-mensagem"></textarea>
+              <div class="contador-formulario-duvidas">
+                <small id="contador-mensagem">0/500 caracteres</small>
+              </div>
+    
+              <small class="erro-formulario-duvidas" id="erro-mensagem"></small>
+            </div>
+    
+            <button type="submit" class="botao-enviar-duvida">
+              Enviar dúvida
+            </button>
+    
+            <p class="retorno-formulario-duvidas" data-retorno-formulario role="status" aria-live="polite"></p>
+          </form>
+    
+        </div>
+      </div>
+    </section>
+    
+    </main>
 
 
   <footer>
@@ -463,6 +543,7 @@
       <p>Feito para aprender Git e GitHub.</p>
     </div>
   </footer>
+  <script src="../formulario-duvidas.js"></script>
 </body>
 </html>
 

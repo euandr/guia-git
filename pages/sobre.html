@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../index-claro.css" />
     <link rel="stylesheet" href="./css/sobre-claro.css" />
+    <link rel="stylesheet" href="../formulario-duvidas.css">
     <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -157,6 +158,60 @@
             </div>
           </div>
         </section>
+
+
+        <!-- FORMULÁRIO DE DÚVIDAS -->
+        <section class="secao-formulario-duvidas" aria-labelledby="titulo-formulario-duvidas">
+          <div class="container">
+        
+            <div class="cabecalho-formulario-duvidas">
+              <p class="marcador-formulario-duvidas">―― CONTATO</p>
+              <h2 id="titulo-formulario-duvidas">Ficou com alguma dúvida?</h2>
+              <p>Envie sua dúvida ou comentário. O formulário verifica os campos antes de apresentar a confirmação.</p>
+            </div>
+        
+            <button type="button" class="botao-abrir-formulario" data-formulario-toggle aria-expanded="false"
+              aria-controls="painel-formulario-duvidas">
+              <span>Enviar uma dúvida</span>
+              <span class="seta-formulario" aria-hidden="true">⌄</span>
+            </button>
+        
+            <div id="painel-formulario-duvidas" class="painel-formulario-duvidas" hidden>
+              <form class="formulario-duvidas" data-formulario-duvidas novalidate>
+        
+                <div class="campo-formulario-duvidas">
+                  <label for="nome-contato">Nome</label>
+                  <input type="text" id="nome-contato" name="nome" autocomplete="name" aria-describedby="erro-nome">
+                  <small class="erro-formulario-duvidas" id="erro-nome"></small>
+                </div>
+        
+                <div class="campo-formulario-duvidas">
+                  <label for="email-contato">E-mail</label>
+                  <input type="email" id="email-contato" name="email" autocomplete="email" aria-describedby="erro-email">
+                  <small class="erro-formulario-duvidas" id="erro-email"></small>
+                </div>
+        
+                <div class="campo-formulario-duvidas">
+                  <label for="mensagem-contato">Sua dúvida</label>
+                  <textarea id="mensagem-contato" name="mensagem" rows="5" maxlength="500"
+                    aria-describedby="contador-mensagem erro-mensagem"></textarea>
+                  <div class="contador-formulario-duvidas">
+                    <small id="contador-mensagem">0/500 caracteres</small>
+                  </div>
+        
+                  <small class="erro-formulario-duvidas" id="erro-mensagem"></small>
+                </div>
+        
+                <button type="submit" class="botao-enviar-duvida">
+                  Enviar dúvida
+                </button>
+        
+                <p class="retorno-formulario-duvidas" data-retorno-formulario role="status" aria-live="polite"></p>
+              </form>
+        
+            </div>
+          </div>
+        </section>
     </main>
     
     <footer>
@@ -175,6 +230,7 @@
 
     <script src="../script.js"></script>
     <script src="../tema.js"></script>
+    <script src="../formulario-duvidas.js"></script>
     
 </body>
 </html>

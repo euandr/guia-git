@@ -8,7 +8,7 @@
   <!-- Mantido apenas para o header (logo, menu, botão) -->
   <link rel="stylesheet" href="../style.css">
   <!-- CSS próprio (cores e detalhes), carregado depois do framework -->
-  <link rel="stylesheet" href="./style_git.css">
+  <link rel="stylesheet" href="./css/style_git.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
       .hd { @apply flex justify-between items-center pb-[18px] mb-5 border-b border-line; }
       .hd p { @apply m-0 text-[#69756e] font-mono text-[10px] tracking-[1px]; }
       pre { @apply bg-dark border border-line rounded-md p-4 md:p-5 overflow-x-auto mb-5; }
-      code { @apply font-mono text-[11px] md:text-[13px] leading-loose text-[#c7d0ca]; }
+      code { @apply font-mono text-[11px] md:text-[13px] leading-loose; color: var(--code-text); }
       code span { @apply text-brand; }
     }
   </style>
@@ -60,9 +60,9 @@
     @media (max-width: 767px) {
       body > header > nav.container { gap: 0.8rem; }
     }
-    [data-theme="light"] .terminal > header { background: var(--terminal-bar); }
-    [data-theme="light"] details > summary { color: var(--text); }
-    [data-theme="light"] details > div { background: var(--card); color: var(--text); }
+    body.light .terminal > header { background: var(--terminal-bar); }
+    body.light details > summary { color: var(--text); }
+    body.light details > div { background: var(--card); color: var(--text); }
   </style>
 </head>
 
@@ -421,13 +421,13 @@
         <article class="box"><span class="num">04</span><h3>Organize o histórico</h3><p>Faça commits relacionados a uma tarefa ou mudança específica.</p></article>
       </section>
       <div class="w-full max-w-[650px] mx-auto mt-6 mb-10 bg-dark border border-line rounded-[10px] overflow-hidden">
-        <div class="flex items-center gap-2 px-[15px] py-3 bg-[#161b22] border-b border-line">
+        <div class="flex items-center gap-2 px-[15px] py-3 bg-[var(--terminal-bar)] border-b border-line">
           <span class="w-3 h-3 rounded-full bg-[#484f58]"></span>
           <span class="w-3 h-3 rounded-full bg-[#484f58]"></span>
           <span class="w-3 h-3 rounded-full bg-[#484f58]"></span>
           <p class="ml-[10px] text-muted text-[13px]">Terminal</p>
         </div>
-        <pre class="!m-0 !border-0 !rounded-none !p-[15px] md:!p-5"><code class="!text-[12px] md:!text-[14px] !text-[#e6edf3] whitespace-pre"><span class="!text-ok font-bold">$</span> git commit -m "correção na main"</code></pre>
+        <pre class="!m-0 !border-0 !rounded-none !p-[15px] md:!p-5"><code class="!text-[12px] md:!text-[14px] whitespace-pre"><span class="!text-ok font-bold">$</span> git commit -m "correção na main"</code></pre>
       </div>
     </section>
 
@@ -474,6 +474,7 @@
       <p>Feito para aprender Git e GitHub.</p>
     </div>
   </footer>
-  <script src="./script_git.js"></script>
+  <script src="../script.js"></script>
+  <script src="../tema.js"></script>
 </body>
 </html>

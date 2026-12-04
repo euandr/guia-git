@@ -9,4 +9,3 @@ botaoTema.addEventListener("click", () => {
   botaoTema.setAttribute("aria-pressed", temaClaro);
 });
 
-

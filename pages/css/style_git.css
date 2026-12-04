@@ -32,7 +32,7 @@
    MODO CLARO — só redefine as variáveis
 ===================================================== */
 
-[data-theme="light"] {
+body.light {
   --blue: #0969da;
   --blue-hover: #0550ae;
 
@@ -49,6 +49,8 @@
   --green: #1a7f37;
 
   --header-bg: #ffffff;
+  --header-background: #ffffffed;
+  --header-border: #d8dee4;
   --footer-bg: #eef1f4;
   --terminal-bar: #828282;
   --code-text: #000000;

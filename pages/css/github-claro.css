@@ -35,8 +35,30 @@ body.light {
     --header-border: #d8dee4;
     --color-yellow: #8a5a00;
 }
-
 body.light .secao-sincronizacao,
 body.light .secao-projetos {
     background: #f3f6f9;
 }
+
+body.light .hero-github { border-bottom-color: var(--color-border); }
+body.light .nota-atencao strong { color: #8a5a00; }
+body.light .etapa code { color: #187334; }
+body.light .bloco-conflito { border-top-color: var(--color-border) !important; }
+body.light .fechamento { background: #eaf0f6; }
+body.light footer {
+    background-image: none;
+    background-color: #f3f6f9;
+    color: #1f2937;
+}
+body.light footer button { border-color: #c9d1d9; color: #1f2937; }
+body.light footer button:hover { background-color: #e2e8f0; }
+body.light nav button { color: #ffffff; }
+body.light nav summary { color: #1f2937; }
+body.light nav details > div {
+    background-color: #ffffff;
+    border-color: #d8dee4;
+    color: #475569;
+}
+body.light nav details > div > a { color: #475569; }
+body.light nav details > div > a:hover { color: #1f2937; }
+body.light .botao-enviar { color: #ffffff; }

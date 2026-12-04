@@ -43,7 +43,7 @@ const resumoFuncionalidades = [
 ];
 const areaResumo = document.querySelector("#resumo-funcionalidades");
 
-for (const item of resumoFuncionalidades) {
+for (const item of areaResumo ? resumoFuncionalidades : []) {
     const card = criarElemento("article", "min-w-0 p-[24px] md:p-[28px]");
 
     card.append(
@@ -96,7 +96,7 @@ const primeirosPassos = [
 ];
 const listaPrimeirosPassos = document.querySelector("#lista-primeiros-passos");
 
-for (const passo of primeirosPassos) {
+for (const passo of listaPrimeirosPassos ? primeirosPassos : []) {
     const artigo = criarElemento("article", "card-github min-w-0 p-[24px] md:p-[28px]");
 
     const icone = criarElemento("i", `${passo.icone} icone-card`);
@@ -179,7 +179,7 @@ const comandosGit = [
 ];
 const listaComandos = document.querySelector("#lista-comandos");
 
-for (const comando of comandosGit) {
+for (const comando of listaComandos ? comandosGit : []) {
     const artigo = criarElemento("article", "comando min-w-0 p-[24px]");
 
     const codigo = criarElemento(
@@ -229,7 +229,7 @@ const areaEtapas = document.querySelector("#etapas-github-flow");
 
 let indiceEtapa = 0;
 
-for (const etapa of etapasGitHub) {
+for (const etapa of areaEtapas ? etapasGitHub : []) {
     const artigo = criarElemento("article", "etapa min-w-0 p-[24px] xl:flex-1");
 
     const icone = criarElemento("i", etapa.icone);
@@ -299,7 +299,7 @@ const recursosProjeto = [
 
 const areaProjetos = document.querySelector("#cards-projetos");
 
-for (const recurso of recursosProjeto) {
+for (const recurso of areaProjetos ? recursosProjeto : []) {
     const artigo = criarElemento("article", "card-github min-w-0 p-[24px] md:p-[28px]");
 
     const icone = criarElemento("i", `${recurso.icone} icone-card`);

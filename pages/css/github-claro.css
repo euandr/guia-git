@@ -35,3 +35,8 @@ body.light {
     --header-border: #d8dee4;
     --color-yellow: #8a5a00;
 }
+
+body.light .secao-sincronizacao,
+body.light .secao-projetos {
+    background: #f3f6f9;
+}
